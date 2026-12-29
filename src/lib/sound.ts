@@ -2,7 +2,8 @@ import { getState } from './store';
 let ctx: AudioContext | null = null;
 /** 音声ファイルを持たず、その場で短い音を合成する(オフライン対応) */
 export function play(kind: 'tap' | 'drop' | 'finish') {
-  if (!getState().settings.sound) return;
+  // 操作前(再読み込み直後の時間切れなど)はブラウザーが音を許可しないため鳴らさない
+  if (!getState().settings.sound || navigator.userActivation?.hasBeenActive === false) return;
   try {
     ctx ??= new AudioContext();
     if (ctx.state === 'suspended') void ctx.resume();
