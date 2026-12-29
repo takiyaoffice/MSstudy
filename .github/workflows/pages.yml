@@ -1,7 +1,7 @@
 name: GitHub Pagesへ公開
 on:
   push:
-    branches: [main, claude/optimistic-shannon-s8y2mu]
+    branches: [main]
   workflow_dispatch:
 permissions:
   contents: read

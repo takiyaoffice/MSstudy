@@ -5,6 +5,8 @@ import { QUESTIONS } from '../data';
 import { go } from '../lib/router';
 import { badges, daysToExam, fmtDuration, skillStats, streak, totalSec } from '../lib/stats';
 import { useStore } from '../lib/store';
+import { learnSummary } from '../lib/learnStats';
+import { useLearn } from '../lib/learnStore';
 import { ExamDateSheet } from './Settings';
 
 const MENU: { to: string; icon: IconName; name: string; sub: string }[] = [
@@ -17,6 +19,8 @@ export function Home() {
   const st = useStore();
   const [dateOpen, setDateOpen] = useState(false);
   const all = skillStats(st, null); const left = daysToExam(st);
+  const learn = learnSummary(useLearn());
+  const recent = learn.recent[0];
   const dur = fmtDuration(totalSec(st))[0];
   return (
     <Screen tab="home">
@@ -29,12 +33,22 @@ export function Home() {
           <Icon name="calendar" size={36} className="text-brandink" />
         </button>
         <section className="card mt-3 px-4 py-3">
-          <h2 className="text-[15px] font-bold">総合正答率</h2>
+          <h2 className="flex items-baseline justify-between text-[15px] font-bold">総合正答率<span className="text-xs font-normal text-sub">問題演習</span></h2>
           <p className="my-1 text-[34px] font-bold leading-tight">{all.n ? all.rate : '—'}<span className="ml-1 text-lg">%</span></p>
           <Bar value={all.rate} color="bg-ok" h="h-2" />
           <div className="mt-3 grid grid-cols-2 divide-x divide-line text-[13px]"><span>回答済み {all.answered}問</span><span className="pl-4">収録 {QUESTIONS.length}問</span></div>
         </section>
-        <h2 className="mb-2 mt-5 text-[15px] font-bold">学習記録</h2>
+        <section className="card mt-3 px-4 pb-1 pt-3">
+          <button type="button" onClick={() => go('learn')} className="flex w-full items-center gap-3 text-left">
+            <Icon name="book" size={26} className="text-brandink" />
+            <span className="min-w-0 flex-1"><span className="block text-[15px] font-bold">基礎学習コース</span><span className="mt-0.5 block text-[13px] text-sub">学習済み {learn.done}/{learn.total}テーマ・{learn.pct}%</span></span>
+            <Icon name="next" size={18} className="text-sub" />
+          </button>
+          <div className="mb-1 mt-2.5"><Bar value={learn.pct} /></div>
+          {recent && <button type="button" onClick={() => go(`lesson/${recent.id}`)} className="flex min-h-12 w-full items-center gap-2 border-b border-line text-left text-[13px]"><span className="shrink-0 text-sub">最近学習</span><span className="min-w-0 flex-1 truncate font-bold">{recent.title}</span><Icon name="next" size={16} className="text-sub" /></button>}
+          <button type="button" onClick={() => go('terms')} className="flex min-h-12 w-full items-center gap-2 text-left text-[13px]"><Icon name="dict" size={18} className="text-brandink" /><span className="flex-1 font-bold">用語辞典</span><Icon name="next" size={16} className="text-sub" /></button>
+        </section>
+        <h2 className="mb-2 mt-5 flex items-baseline justify-between text-[15px] font-bold">学習記録<span className="text-xs font-normal text-sub">問題演習</span></h2>
         <div className="card grid grid-cols-3 divide-x divide-line py-3 text-center">
           {[['連続学習', streak(st), '日'], ['累計学習時間', dur.value, dur.unit], ['獲得バッジ', badges(st).filter((b) => b.got).length, '個']].map(([l, v, u]) => (
             <div key={l}><p className="text-[11px] text-sub">{l}</p><p className="mt-1 text-2xl font-bold">{v}<span className="ml-0.5 text-xs">{u}</span></p></div>))}

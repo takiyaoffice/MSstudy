@@ -6,6 +6,12 @@ const p = (title: string, path: string) => r(title, `purview/${path}`);
 
 /** Microsoft Learn の根拠ページ。内容を再確認したら checked を個別に更新する */
 export const REFS = {
+  guide: r('SC-401 学習ガイド', 'credentials/certifications/resources/study-guides/sc-401'),
+  cert: r('Information Security Administrator Associate', 'credentials/certifications/information-security-administrator/'),
+  portal: p('Microsoft Purviewポータル', 'purview-portal'),
+  dlm: p('データライフサイクル管理の概要', 'data-lifecycle-management'),
+  retCreate: p('保持ポリシーの作成', 'create-retention-policies'),
+  onboard: p('デバイスのオンボードの概要', 'device-onboarding-overview'),
   sit: p('機密情報の種類(SIT)の概要', 'sit-sensitive-information-type-learn-about'),
   sitCustom: p('カスタムSITの作成', 'sit-create-a-custom-sensitive-information-type'),
   fingerprint: p('ドキュメントフィンガープリント', 'sit-document-fingerprinting'),

@@ -2,17 +2,18 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --c-bg: #f7f9fd; --c-card: #ffffff; --c-line: #e1e7f1; --c-track: #e3e7ee;
-  --c-ink: #16233f; --c-sub: #55617a; --c-brand: #0f52ba; --c-brand-ink: #0f52ba;
-  --c-soft: #eef4fe; --c-soft-line: #bcd2f7; --c-violet: #6d3fc4; --c-violet-soft: #f6f2ff; --c-violet-line: #d5c6f5;
-  --c-ok: #1f9d55; --c-ok-soft: #eefaf2; --c-ng: #dc2f2a; --c-ng-soft: #fef1f0; --c-warn: #f0980c; --c-bar: #a9c6f7;
+  /* 白ベース+青アクセント。文字に使う色は白背景で 4.5:1 以上になるよう指示書の参考色から微調整 */
+  --c-bg: #ffffff; --c-card: #ffffff; --c-line: #e6ebf1; --c-track: #e8edf4;
+  --c-ink: #263445; --c-sub: #647184; --c-brand: #2471cc; --c-brand-ink: #1f66bc;
+  --c-soft: #f3f7fc; --c-soft-line: #cfe0f4; --c-violet: #174a7e; --c-violet-soft: #f3f7fc; --c-violet-line: #b9d2ef;
+  --c-ok: #24835a; --c-ok-soft: #f0f9f4; --c-ng: #c9423e; --c-ng-soft: #fdf3f2; --c-warn: #e58a17; --c-warn-soft: #fef8ee; --c-bar: #a9cbf0;
   color-scheme: light;
 }
 .dark {
-  --c-bg: #0e1525; --c-card: #182238; --c-line: #2b3853; --c-track: #2e3a54;
-  --c-ink: #edf2fc; --c-sub: #a8b4cb; --c-brand: #2f6fdc; --c-brand-ink: #86b1ff;
-  --c-soft: #1b2c4e; --c-soft-line: #35558f; --c-violet: #c0a4ff; --c-violet-soft: #2a2446; --c-violet-line: #51437f;
-  --c-ok: #3fc17a; --c-ok-soft: #15332a; --c-ng: #ff7a74; --c-ng-soft: #3c2029; --c-warn: #ffb84a; --c-bar: #4d7fd6;
+  --c-bg: #10161f; --c-card: #18212d; --c-line: #2a3645; --c-track: #2c394a;
+  --c-ink: #edf2f8; --c-sub: #a7b4c5; --c-brand: #2f78d0; --c-brand-ink: #8abcf5;
+  --c-soft: #1b2a3c; --c-soft-line: #34506f; --c-violet: #b5d3f5; --c-violet-soft: #1d3046; --c-violet-line: #41628a;
+  --c-ok: #4cc48c; --c-ok-soft: #16302a; --c-ng: #ff8a84; --c-ng-soft: #3a2228; --c-warn: #ffb84a; --c-warn-soft: #33291a; --c-bar: #4d86c6;
   color-scheme: dark;
 }
 @theme inline {
@@ -21,7 +22,7 @@
   --color-soft: var(--c-soft); --color-softline: var(--c-soft-line);
   --color-violet: var(--c-violet); --color-violetsoft: var(--c-violet-soft); --color-violetline: var(--c-violet-line);
   --color-ok: var(--c-ok); --color-oksoft: var(--c-ok-soft); --color-ng: var(--c-ng); --color-ngsoft: var(--c-ng-soft);
-  --color-warn: var(--c-warn); --color-bar: var(--c-bar);
+  --color-warn: var(--c-warn); --color-warnsoft: var(--c-warn-soft); --color-bar: var(--c-bar);
   --font-sans: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic UI', 'Segoe UI', sans-serif;
 }
 html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
@@ -29,5 +30,5 @@ body { margin: 0; background: var(--c-bg); color: var(--c-ink); overscroll-behav
 button { cursor: pointer; touch-action: manipulation; }
 button:disabled { cursor: default; }
 :focus-visible { outline: 2px solid var(--c-brand-ink); outline-offset: 2px; }
-.card { background: var(--c-card); border: 1px solid var(--c-line); border-radius: 10px; box-shadow: 0 1px 3px rgb(22 35 63 / 0.05); }
+.card { background: var(--c-card); border: 1px solid var(--c-line); border-radius: 12px; box-shadow: 0 1px 2px rgb(23 74 126 / 0.04); }
 .drag-card { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; cursor: grab; }

@@ -9,7 +9,7 @@ import { pct } from '../lib/stats';
 import { setState, useStore } from '../lib/store';
 
 function Trophy() {
-  const dots = [['12', '20', '#4b8df8'], ['34', '44', '#f5b93a'], ['58', '14', '#38b46c'], ['70', '52', '#ef6a5f'], ['200', '18', '#38b46c'], ['222', '46', '#4b8df8'], ['178', '50', '#f5b93a'], ['246', '24', '#ef6a5f'], ['20', '70', '#38b46c'], ['236', '72', '#f5b93a']];
+  const dots = [['12', '20', '#2878d4'], ['34', '44', '#f5b93a'], ['58', '14', '#2e9d68'], ['70', '52', '#9cc3ee'], ['200', '18', '#2e9d68'], ['222', '46', '#2878d4'], ['178', '50', '#f5b93a'], ['246', '24', '#9cc3ee'], ['20', '70', '#2e9d68'], ['236', '72', '#f5b93a']];
   return <svg aria-hidden viewBox="0 0 260 92" className="mx-auto w-64">{dots.map(([x, y, c], i) => <rect key={i} x={x} y={y} width="5" height="5" fill={c} transform={`rotate(${i * 27} ${x} ${y})`} />)}<g fill="#f7b733" stroke="#dc951a" strokeWidth="2" strokeLinejoin="round"><path fill="none" strokeWidth="5" d="M106 20H92c0 16 6 25 20 27M154 20h14c0 16-6 25-20 27" /><path d="M105 10h50v18c0 18-10 30-25 30s-25-12-25-30Z" /><path d="M125 57h10v13h-10ZM114 70h32v9h-32Z" /></g></svg>;
 }
 export function ResultScreen({ id }: { id: string }) {

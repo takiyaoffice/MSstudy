@@ -82,6 +82,6 @@ export function Segment<T extends string>({ items, value, onChange }: { items: {
   );
 }
 export function Toggle({ on, onChange, label }: { on: boolean; onChange: (v: boolean) => void; label: string }) {
-  return <button type="button" role="switch" aria-checked={on} aria-label={label} onClick={() => onChange(!on)} className="grid h-11 w-12 shrink-0 place-items-center"><span className={`flex h-6 w-11 items-center rounded-full p-0.5 ${on ? 'justify-end bg-brand' : 'justify-start bg-[#b9c1ce]'}`}><span className="size-5 rounded-full bg-white shadow" /></span></button>;
+  return <button type="button" role="switch" aria-checked={on} aria-label={label} onClick={() => onChange(!on)} className="grid h-11 w-12 shrink-0 place-items-center"><span className={`flex h-6 w-11 items-center rounded-full p-0.5 ${on ? 'justify-end bg-brand' : 'justify-start bg-[#aeb9c7]'}`}><span className="size-5 rounded-full bg-white shadow" /></span></button>;
 }
 export const Empty = ({ children }: { children: ReactNode }) => <p className="card px-4 py-10 text-center text-sm leading-relaxed text-sub">{children}</p>;

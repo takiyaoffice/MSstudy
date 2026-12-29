@@ -3,6 +3,9 @@ import { useRoute } from './lib/router';
 import { useStore } from './lib/store';
 import { Fields } from './screens/Fields';
 import { Home } from './screens/Home';
+import { CheckScreen } from './screens/Check';
+import { LearnFields, LearnTop, LessonList } from './screens/Learn';
+import { LessonScreen } from './screens/Lesson';
 import { Mock } from './screens/Mock';
 import { Play } from './screens/Play';
 import { Record } from './screens/Record';
@@ -10,6 +13,7 @@ import { ResultScreen } from './screens/Result';
 import { QuestionDetail, QuestionList, Review } from './screens/Review';
 import { Settings } from './screens/Settings';
 import { Stats } from './screens/Stats';
+import { CompareDetail, TermDetail, TermList } from './screens/Terms';
 
 export function App() {
   const { settings: { theme } } = useStore();
@@ -18,7 +22,7 @@ export function App() {
     const apply = () => {
       const dark = theme === 'dark' || (theme === 'system' && mq.matches);
       document.documentElement.classList.toggle('dark', dark);
-      document.querySelector('meta[name=theme-color]')?.setAttribute('content', dark ? '#0e1525' : '#f7f9fd');
+      document.querySelector('meta[name=theme-color]')?.setAttribute('content', dark ? '#10161f' : '#ffffff');
     };
     apply();
     mq.addEventListener('change', apply);
@@ -38,6 +42,14 @@ export function App() {
     case 'record': return <Record />;
     case 'stats': return <Stats />;
     case 'settings': return <Settings />;
+    case 'learn': return <LearnTop />;
+    case 'learn-fields': return <LearnFields />;
+    case 'lessons': return <LessonList key={a} field={a} />;
+    case 'lesson': return <LessonScreen key={a} id={a} section={b} />;
+    case 'check': return <CheckScreen key={a} id={a} />;
+    case 'terms': return <TermList />;
+    case 'term': return <TermDetail key={a} id={a} />;
+    case 'compare': return <CompareDetail key={a} id={a} />;
     default: return <Home />;
   }
 }
