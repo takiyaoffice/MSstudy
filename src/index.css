@@ -1,0 +1,33 @@
+@import 'tailwindcss';
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --c-bg: #f7f9fd; --c-card: #ffffff; --c-line: #e1e7f1; --c-track: #e3e7ee;
+  --c-ink: #16233f; --c-sub: #55617a; --c-brand: #0f52ba; --c-brand-ink: #0f52ba;
+  --c-soft: #eef4fe; --c-soft-line: #bcd2f7; --c-violet: #6d3fc4; --c-violet-soft: #f6f2ff; --c-violet-line: #d5c6f5;
+  --c-ok: #1f9d55; --c-ok-soft: #eefaf2; --c-ng: #dc2f2a; --c-ng-soft: #fef1f0; --c-warn: #f0980c; --c-bar: #a9c6f7;
+  color-scheme: light;
+}
+.dark {
+  --c-bg: #0e1525; --c-card: #182238; --c-line: #2b3853; --c-track: #2e3a54;
+  --c-ink: #edf2fc; --c-sub: #a8b4cb; --c-brand: #2f6fdc; --c-brand-ink: #86b1ff;
+  --c-soft: #1b2c4e; --c-soft-line: #35558f; --c-violet: #c0a4ff; --c-violet-soft: #2a2446; --c-violet-line: #51437f;
+  --c-ok: #3fc17a; --c-ok-soft: #15332a; --c-ng: #ff7a74; --c-ng-soft: #3c2029; --c-warn: #ffb84a; --c-bar: #4d7fd6;
+  color-scheme: dark;
+}
+@theme inline {
+  --color-bg: var(--c-bg); --color-card: var(--c-card); --color-line: var(--c-line); --color-track: var(--c-track);
+  --color-ink: var(--c-ink); --color-sub: var(--c-sub); --color-brand: var(--c-brand); --color-brandink: var(--c-brand-ink);
+  --color-soft: var(--c-soft); --color-softline: var(--c-soft-line);
+  --color-violet: var(--c-violet); --color-violetsoft: var(--c-violet-soft); --color-violetline: var(--c-violet-line);
+  --color-ok: var(--c-ok); --color-oksoft: var(--c-ok-soft); --color-ng: var(--c-ng); --color-ngsoft: var(--c-ng-soft);
+  --color-warn: var(--c-warn); --color-bar: var(--c-bar);
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic UI', 'Segoe UI', sans-serif;
+}
+html { -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+body { margin: 0; background: var(--c-bg); color: var(--c-ink); overscroll-behavior-y: none; line-break: strict; overflow-wrap: anywhere; }
+button { cursor: pointer; touch-action: manipulation; }
+button:disabled { cursor: default; }
+:focus-visible { outline: 2px solid var(--c-brand-ink); outline-offset: 2px; }
+.card { background: var(--c-card); border: 1px solid var(--c-line); border-radius: 10px; box-shadow: 0 1px 3px rgb(22 35 63 / 0.05); }
+.drag-card { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; cursor: grab; }
