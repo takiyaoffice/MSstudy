@@ -37,7 +37,7 @@ const plain = (l: Lesson) => [
   l.lead, ...l.goals, l.relation, ...l.concept.flatMap((s) => [s.h, s.body]), l.how, l.example.body, l.example.result,
   l.setup.aim, ...l.setup.items.flatMap((i) => [i.name, i.mean]), l.setup.after, ...l.exam.confuse, ...l.exam.judge, ...l.exam.spec, ...l.figures.flatMap(figureText),
 ].join('').replace(/\[\[[^|\]]*\|?|\]\]|\*\*/g, '').length;
-/** 読む速さを毎分500字、理解度チェックを1問30秒として見積もる */
-export const minutesOf = (l: Lesson) => Math.max(5, Math.round(plain(l) / 500 + l.check.length * 0.5));
+/** 読む速さを毎分500字、シミュレーションを1分、理解度チェックを1問30秒として見積もる */
+export const minutesOf = (l: Lesson) => Math.max(5, Math.round(plain(l) / 500 + 1 + l.check.length * 0.5));
 export const TERM_MAP: Record<string, Term> = Object.fromEntries(TERMS.map((t) => [t.id, t]));
 export const COMPARISON_MAP: Record<string, Comparison> = Object.fromEntries(COMPARISONS.map((c) => [c.id, c]));

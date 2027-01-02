@@ -42,6 +42,8 @@ const H = ({ children }: { children: string }) => <h2 className="mb-1.5 mt-6 tex
 const Chips = ({ ids }: { ids: string[] }) => <div className="flex flex-wrap gap-2">{ids.map((i) => <button key={i} type="button" onClick={() => go(`term/${i}`)} className="min-h-11 rounded-lg border border-softline bg-soft px-3 text-sm font-bold text-brandink">{TERM_MAP[i].name}</button>)}</div>;
 const Row = ({ label, onClick }: { label: string; onClick: () => void }) => <button type="button" onClick={onClick} className="flex min-h-12 w-full items-center gap-2 py-2 text-left text-sm font-bold"><span className="flex-1">{label}</span><Icon name="next" size={16} className="text-sub" /></button>;
 
+const bullets = (a: string[]) => a.map((x) => `・${x}`).join('\n');
+
 export function TermDetail({ id }: { id: string }) {
   const t = TERM_MAP[id];
   if (!t) return <TermList />;
@@ -54,8 +56,14 @@ export function TermDetail({ id }: { id: string }) {
         <h1 className="mt-2 text-[22px] font-bold leading-snug">{t.name}</h1>
         <p className="mt-1 text-[13px] leading-relaxed text-sub">{t.yomi}<br />{t.en}</p>
         <p className="mt-4 rounded-xl bg-soft p-4 text-[15px] font-bold leading-relaxed">{t.def}</p>
+        <H>たとえると</H><Rich>{t.more.image}</Rich>
         <H>詳しい説明</H><Rich>{t.detail}</Rich>
+        <H>なぜ必要か</H><Rich>{t.more.why}</Rich>
+        <H>仕組みと使い方</H><Rich>{bullets(t.more.how)}</Rich>
         <H>具体的な利用例</H><Rich>{t.example}</Rich>
+        <H>注意点</H><Rich>{bullets(t.more.note)}</Rich>
+        <H>よくある誤解</H>
+        <dl className="card grid gap-3 p-4 text-[15px] leading-[1.8]"><div><dt className="text-[13px] font-bold text-sub">誤解</dt><dd><Rich>{t.more.miss[0]}</Rich></dd></div><div className="border-t border-line pt-3"><dt className="text-[13px] font-bold text-brandink">正しくは</dt><dd><Rich>{t.more.miss[1]}</Rich></dd></div></dl>
         <H>SC-401での重要ポイント</H><Rich>{t.point}</Rich>
         <H>関連するMicrosoft製品・機能</H><p className="text-sm leading-relaxed">{t.products.join('、')}</p>
         {t.confuse.length > 0 && <><H>混同しやすい用語</H><Chips ids={t.confuse} /></>}

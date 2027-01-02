@@ -1,8 +1,10 @@
 import { useEffect, type ReactNode } from 'react';
 import { Figure } from '../components/Figure';
+import { LabView, PictureView } from '../components/Lab';
 import { Icon } from '../components/Icon';
 import { Rich, TermLink, TermProvider } from '../components/Rich';
 import { Button, Header, Screen } from '../components/ui';
+import { LABS, PICTURES } from '../data/learn/visuals';
 import { COMPARISON_MAP, FIELD_MAP, LESSONS, LESSON_MAP, minutesOf } from '../data/learn';
 import type { SectionId } from '../data/learn/types';
 import type { Reference } from '../data/types';
@@ -43,6 +45,7 @@ export function LessonScreen({ id, section }: { id: string; section: string }) {
           <p className="mt-3 text-xs text-sub">青い点線の用語は、タップすると説明が開きます。</p>
 
           <H2 id="s-concept" n={2}>{SECTION.concept}</H2>
+          <div className="mb-6"><PictureView p={PICTURES[id]} /></div>
           {l.concept.map((c, i) => <section key={c.h} className={i ? 'mt-6' : ''}><h3 className="mb-1.5 text-[15px] font-bold text-brandink">{c.h}</h3><Rich>{c.body}</Rich></section>)}
           {l.official && <div className="mt-6 rounded-xl border border-line p-4">
             <h3 className="text-[15px] font-bold">公式の説明と比べる</h3>
@@ -55,6 +58,8 @@ export function LessonScreen({ id, section }: { id: string; section: string }) {
           <H2 id="s-how" n={3}>{SECTION.how}</H2>
           <Rich>{l.how}</Rich>
           <div className="mt-4 grid gap-4">{l.figures.map((x) => <Figure key={x.title} f={x} />)}</div>
+          <H3>動かして確かめる</H3>
+          <LabView key={id} lab={LABS[id]} />
 
           <H2 id="s-example" n={4}>{SECTION.example}</H2>
           <div className="card p-4"><h3 className="mb-2 text-[15px] font-bold">{l.example.title}</h3><Rich>{l.example.body}</Rich><p className="mb-1 mt-4 text-[13px] font-bold text-ok">結果</p><Rich>{l.example.result}</Rich></div>

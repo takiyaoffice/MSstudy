@@ -1,4 +1,5 @@
 import { REFS, type RefKey } from '../refs';
+import { TERM_MORE } from './termMore';
 import type { CheckChoice, CheckKind, CheckQuestion, Comparison, Lesson, SectionId, Term } from './types';
 
 /** 教材の作成ヘルパー。refs は refs.ts のキーを空白区切りで書く */
@@ -25,6 +26,6 @@ export const lesson = (id: string, s: Src): Lesson => ({
 type TermSrc = [id: string, name: string, yomi: string, en: string, fields: string, def: string, detail: string, example: string, products: string, confuse: string, related: string, point: string, refs: string];
 const ids = (s: string) => (s ? s.split(' ') : []);
 export const term = (...[id, name, yomi, en, fields, def, detail, example, products, confuse, related, point, ref]: TermSrc): Term => ({
-  id, name, yomi, en, fields: ids(fields), def, detail, example, products: products.split(','), confuse: ids(confuse), related: ids(related), point, refs: refs(ref),
+  id, name, yomi, en, fields: ids(fields), def, detail, example, products: products.split(','), confuse: ids(confuse), related: ids(related), point, refs: refs(ref), more: TERM_MORE[id],
 });
 export const comparison = (s: Omit<Comparison, 'terms' | 'refs'> & { terms: string; refs: string }): Comparison => ({ ...s, terms: ids(s.terms), refs: refs(s.refs) });

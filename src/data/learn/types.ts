@@ -1,3 +1,4 @@
+import type { IconName } from '../../components/Icon';
 import type { Reference } from '../types';
 
 /** 文中の記法: [[用語ID]] / [[用語ID|表示名]] = 用語リンク、**強調**、行頭「・」= 箇条書き */
@@ -14,6 +15,31 @@ export type Figure =
   | { kind: 'roles'; title: string; roles: { who: string; does: string[] }[] }
   /** 下から積み上がる段階 */
   | { kind: 'stack'; title: string; layers: { label: string; note: string }[] };
+
+/** 絵で見る比較。その機能がない場合と、ある場合 */
+export interface PicNode { icon: IconName; label: string }
+export interface Picture { title: string; before: { nodes: PicNode[]; result: string }; after: { nodes: PicNode[]; result: string } }
+
+/** 簡易シミュレーション。選択肢を変えると run の結果が図に反映される */
+export type Tone = 'ok' | 'warn' | 'ng' | 'info';
+export interface LabOut {
+  tone: Tone; title: string; why: string;
+  /** 到達した(または止まった)場所。nodes の添え字 */
+  at: number; stop?: boolean;
+  rows?: { label: string; value: string; tone: Tone }[];
+  /** 年表。max 年までの棒で期間を表す */
+  bars?: { max: number; items: { label: string; to: number; text: string; tone: Tone }[] };
+}
+export type LabState = Record<string, number>;
+export interface Lab {
+  title: string; intro: string; goal: string;
+  controls: { id: string; label: string; options: string[] }[];
+  /** 文字を入力して試す場合の初期値 */
+  text?: { label: string; value: string };
+  nodes: PicNode[];
+  run: (v: LabState, text: string) => LabOut;
+  done: (v: LabState, out: LabOut, text: string) => boolean;
+}
 
 export type SectionId = 'concept' | 'how' | 'example' | 'setup' | 'exam';
 export type CheckKind = '用語' | '目的' | '仕組み' | '利用場面' | '違い';
@@ -45,10 +71,19 @@ export interface Lesson {
   check: CheckQuestion[];
 }
 
+/** 用語の掘り下げ解説 */
+export interface TermMore {
+  /** 身近なたとえ */
+  image: string;
+  why: Rich; how: Rich[]; note: Rich[];
+  /** [よくある誤解, 正しい理解] */
+  miss: [string, string];
+}
 export interface Term {
   id: string; name: string; yomi: string; en: string; fields: string[];
   def: string; detail: Rich; example: Rich;
   products: string[]; confuse: string[]; related: string[]; point: Rich; refs: Reference[];
+  more: TermMore;
 }
 export interface Comparison {
   id: string; title: string; terms: string[]; cols: string[];

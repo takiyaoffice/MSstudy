@@ -64,11 +64,34 @@ for (const l of LESSONS) {
 for (const f of FIELDS) if (!LESSONS.some((l) => l.field === f.id)) errors.push(`教材のない分野: ${f.id}`);
 for (const t of TERMS) {
   if (!t.def || !t.detail || !t.example || !t.point || !t.refs.length || !/^[ぁ-んー]+( [ぁ-んー]+)*$/.test(t.yomi)) err(t, '用語の項目が不足、または読みが不正');
+  const m = t.more;
+  if (!m || !m.image || !m.why || m.how.length < 3 || m.note.length < 2 || m.miss.some((v) => !v) || [m.why, ...m.how, ...m.note, ...m.miss].some((v) => (v.split('**').length + v.split('`').length) % 2)) err(t, '用語の掘り下げ解説が不足、または記法が不正');
   if (!t.fields.length || t.fields.some((f) => !FIELDS.some((x) => x.id === f))) err(t, '用語の分野が不正');
   known(t, [...links(t), ...t.confuse, ...t.related]);
   if (t.confuse.includes(t.id) || t.related.includes(t.id)) err(t, '自分自身への関連');
   if (!used.has(t.id)) err(t, 'どの教材からも参照されていない');
 }
+// 図とシミュレーション: 全テーマにあり、全組み合わせで正しく動き、初期状態では未達成、かつ達成できること
+const { PICTURES, LABS } = (await runnerImport('./src/data/learn/visuals.ts')).module;
+let combos = 0;
+for (const l of LESSONS) {
+  const lab = LABS[l.id];
+  if (!PICTURES[l.id] || !lab) { err(l, '図またはシミュレーションがない'); continue; }
+  let sets = [{}];
+  for (const c of lab.controls) sets = sets.flatMap((s) => c.options.map((_, i) => ({ ...s, [c.id]: i })));
+  const texts = lab.text ? [lab.text.value, '', '社員番号 AB123456'] : [''];
+  let reached = 0;
+  for (const s of sets) for (const t of texts) {
+    combos++;
+    const o = lab.run(s, t);
+    if (!o?.title || !o.why || !(o.at >= 0 && o.at < lab.nodes.length)) err(l, `シミュレーションの結果が不正 ${JSON.stringify(s)}`);
+    else if (lab.done(s, o, t)) reached++;
+  }
+  const s0 = sets[0], t0 = texts[0];
+  if (!reached) err(l, 'シミュレーションの課題を達成できない');
+  if (lab.done(s0, lab.run(s0, t0), t0)) err(l, 'シミュレーションの課題が最初から達成済み');
+}
+console.log(`シミュレーション ${Object.keys(LABS).length} / 全組み合わせ ${combos}`);
 for (const c of COMPARISONS) { known(c, c.terms); if (c.rows.some((r) => r.cells.length !== c.cols.length) || !c.when.length) err(c, '比較表が不正'); }
 console.log(`教材 ${LESSONS.length}テーマ / チェック ${ckAll}問(正解だけが最長 ${ckLong}) / 用語 ${TERMS.length} / 比較表 ${COMPARISONS.length} / 目安 ${LESSONS.map(minutesOf).join(',')}分`);
 if (process.argv.includes('--quotes')) console.log(JSON.stringify(LESSONS.filter((l) => l.official).map((l) => ({ id: l.id, quote: l.official.quote, url: l.official.ref.url }))));
