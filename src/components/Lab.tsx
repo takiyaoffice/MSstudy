@@ -20,7 +20,7 @@ function Scene({ nodes, at = nodes.length - 1, stop, tone }: { nodes: PicNode[];
           <Fragment key={i}>
             {i > 0 && <li aria-hidden className={`mt-4 flex w-4 shrink-0 justify-center transition-opacity ${i > at ? 'text-sub opacity-35' : 'text-brand'}`}><Icon name="next" size={16} /></li>}
             <li className={`min-w-0 flex-1 text-center transition-opacity ${i > at ? 'opacity-40' : ''}`}>
-              <span className={`relative mx-auto grid size-12 place-items-center rounded-full border-2 transition-colors ${here ? `${t.box} ${t.text}` : i < at ? 'border-brand bg-card text-brandink' : 'border-line bg-card text-sub'}`}>
+              <span className={`relative mx-auto grid aspect-square w-full max-w-12 place-items-center rounded-full border-2 transition-colors ${here ? `${t.box} ${t.text}` : i < at ? 'border-brand bg-card text-brandink' : 'border-line bg-card text-sub'}`}>
                 <Icon name={n.icon} size={23} />
                 {here && <span className={`absolute -right-1.5 -top-1 grid size-5 place-items-center rounded-full text-white ${t.bar}`}><Icon name={stop ? 'x' : t.icon} size={13} /></span>}
               </span>
